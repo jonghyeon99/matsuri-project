@@ -58,43 +58,89 @@
 
 ---
 
-## 프로젝트 구조
+## 📁 프로젝트 구조
 
-```
+```text
 matsuri-project/
 ├── .github/
 │   └── workflows/
-│       └── crawler.yml        # GitHub Actions 크롤러 자동화
-├── frontend/                  # Next.js 프론트엔드
+│       └── crawler.yml                  # GitHub Actions 크롤러 자동화
+├── .gitignore                           # Git 추적 제외 설정
+├── README.md                            # 프로젝트 설명 문서
+│
+├── frontend/                            # Next.js 프론트엔드
 │   ├── app/
-│   │   ├── components/
-│   │   │   ├── Header.tsx
-│   │   │   ├── Footer.tsx
-│   │   │   ├── MatsuriCard.tsx
-│   │   │   ├── MatsuriSlider.tsx
-│   │   │   ├── MatsuriModal.tsx
-│   │   │   └── MatsuriDecor.tsx
+│   │   ├── components/                  # 공통 UI 컴포넌트
+│   │   │   ├── Footer.tsx               # 하단 푸터
+│   │   │   ├── Header.tsx               # 상단 헤더 및 내비게이션
+│   │   │   ├── MatsuriCard.tsx          # 축제 정보 카드
+│   │   │   ├── MatsuriDecor.tsx         # 축제 테마 장식 컴포넌트
+│   │   │   ├── MatsuriModal.tsx         # 축제 상세 정보 모달
+│   │   │   └── MatsuriSlider.tsx        # 축제 정보 슬라이더
+│   │   ├── date/                        # 날짜별 검색
+│   │   │   ├── DateClient.tsx           # 날짜별 검색 Client Component
+│   │   │   └── page.tsx                 # 날짜별 검색 페이지
 │   │   ├── lib/
-│   │   │   └── api.ts
-│   │   ├── region/            # 지역별 검색
-│   │   ├── date/              # 날짜별 검색
-│   │   ├── search/            # 키워드 검색
-│   │   ├── page.tsx           # 메인 홈
-│   │   └── layout.tsx
-│   └── .env.local             # 환경변수 (로컬)
-├── backend/                   # Spring Boot 백엔드
-│   └── src/main/
-│       ├── java/com/matsuri/backend/
-│       │   ├── entity/Matsuri.java
-│       │   ├── repository/MatsuriRepository.java
-│       │   └── controller/MatsuriController.java
-│       └── resources/
-│           └── application.yml
-└── crawler/                   # Python 크롤러
-    ├── crawler.py
-    ├── requirements.txt
-    └── .env                   # 환경변수 (로컬)
+│   │   │   └── api.ts                   # 백엔드 API 연동
+│   │   ├── region/                      # 지역별 검색
+│   │   │   ├── RegionClient.tsx         # 지역별 검색 Client Component
+│   │   │   └── page.tsx                 # 지역별 검색 페이지
+│   │   ├── search/                      # 키워드 검색
+│   │   │   ├── SearchClient.tsx         # 키워드 검색 Client Component
+│   │   │   └── page.tsx                 # 키워드 검색 페이지
+│   │   ├── HomeClient.tsx               # 메인 홈 Client Component
+│   │   ├── favicon.ico                  # 웹사이트 파비콘
+│   │   ├── globals.css                  # 전역 스타일
+│   │   ├── layout.tsx                   # 공통 루트 레이아웃
+│   │   └── page.tsx                     # 메인 홈 페이지
+│   ├── public/                          # 정적 리소스
+│   │   ├── file.svg
+│   │   ├── globe.svg
+│   │   ├── next.svg
+│   │   ├── vercel.svg
+│   │   └── window.svg
+│   ├── .gitignore                       # 프론트엔드 Git 추적 제외 설정
+│   ├── README.md                        # 프론트엔드 설명 문서
+│   ├── eslint.config.mjs                # ESLint 설정
+│   ├── next.config.ts                   # Next.js 설정
+│   ├── package-lock.json                # 의존성 버전 잠금 파일
+│   ├── package.json                     # 프로젝트 의존성 및 실행 스크립트
+│   ├── postcss.config.mjs               # PostCSS 설정
+│   └── tsconfig.json                    # TypeScript 설정
+│
+├── backend/                             # Spring Boot 백엔드
+│   ├── gradle/
+│   │   └── wrapper/
+│   │       ├── gradle-wrapper.jar        # Gradle Wrapper 실행 파일
+│   │       └── gradle-wrapper.properties # Gradle Wrapper 설정
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/com/matsuri/backend/
+│   │   │   │   ├── controller/
+│   │   │   │   │   └── MatsuriController.java  # 축제 REST API 컨트롤러
+│   │   │   │   ├── entity/
+│   │   │   │   │   └── Matsuri.java            # 축제 데이터 엔티티
+│   │   │   │   ├── repository/
+│   │   │   │   │   └── MatsuriRepository.java  # 데이터베이스 접근
+│   │   │   │   └── BackendApplication.java    # Spring Boot 실행 진입점
+│   │   │   └── resources/
+│   │   │       └── application.yaml      # Spring Boot 애플리케이션 설정
+│   │   └── test/
+│   │       └── java/com/matsuri/backend/
+│   │           └── BackendApplicationTests.java # 애플리케이션 테스트
+│   ├── HELP.md                           # Spring Boot 참고 문서
+│   ├── Procfile                          # 배포 프로세스 실행 설정
+│   ├── build.gradle                      # Gradle 빌드 및 의존성 설정
+│   ├── gradlew                           # Gradle 실행 스크립트 (Linux/macOS)
+│   ├── gradlew.bat                       # Gradle 실행 스크립트 (Windows)
+│   └── settings.gradle                   # Gradle 프로젝트 설정
+│
+└── crawler/                              # Python 크롤러
+    ├── crawler.py                        # 축제 정보 수집 스크립트
+    └── requirements.txt                  # Python 패키지 의존성 목록
 ```
+
+> Gradle 캐시, 빌드 결과물, 실행 로그 및 로컬 환경변수 파일은 프로젝트 구조에서 생략하였습니다.
 
 ---
 
